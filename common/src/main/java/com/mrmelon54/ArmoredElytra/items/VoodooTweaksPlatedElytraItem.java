@@ -2,8 +2,8 @@ package com.mrmelon54.ArmoredElytra.items;
 
 
 import com.mrmelon54.ArmoredElytra.ChestplateWithElytraItem;
+import com.mrmelon54.ArmoredElytra.NbtUtils;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -14,10 +14,10 @@ public record VoodooTweaksPlatedElytraItem(ItemStack stack) implements Chestplat
     }
 
     public ItemStack getChestplate() {
-        CompoundTag armElyData = stack.getTag();
+        CompoundTag armElyData = NbtUtils.getCustomData(stack);
         if (armElyData == null) return null;
 
-        String plate = armElyData.getString("Plate");
+        String plate = armElyData.getStringOr("Plate", "");
         Item chestplateType;
         switch (plate) {
             case "netherite" -> chestplateType = Items.NETHERITE_CHESTPLATE;
@@ -30,14 +30,13 @@ public record VoodooTweaksPlatedElytraItem(ItemStack stack) implements Chestplat
                 return null;
             }
         }
-        ItemStack chestplateStack = new ItemStack(chestplateType);
 
-        if (armElyData.contains("OriginalChestplate", Tag.TAG_COMPOUND)) {
-            CompoundTag originalChestplate = armElyData.getCompound("OriginalChestplate");
-            CompoundTag chestplateTag = chestplateStack.getOrCreateTag();
-            for (String key : originalChestplate.getAllKeys())
-                chestplateTag.put(key, originalChestplate.get(key));
+        // If the original chestplate is stored verbatim, restore it so enchantments / dye carry over.
+        CompoundTag originalChestplate = armElyData.getCompoundOrEmpty("OriginalChestplate");
+        if (!originalChestplate.isEmpty()) {
+            ItemStack restored = NbtUtils.parseItemStack(originalChestplate);
+            if (restored != null && !restored.isEmpty() && restored.is(chestplateType)) return restored;
         }
-        return chestplateStack;
+        return new ItemStack(chestplateType);
     }
 }

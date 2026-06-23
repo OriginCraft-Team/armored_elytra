@@ -1,11 +1,11 @@
 package com.mrmelon54.ArmoredElytra.fabric;
 
-import com.mrmelon54.ArmoredElytra.fabriclike.ArmoredElytraFabricLike;
-import net.fabricmc.api.ModInitializer;
+import com.mrmelon54.ArmoredElytra.ArmoredElytra;
+import net.fabricmc.api.ClientModInitializer;
 
-public class ArmoredElytraFabric implements ModInitializer {
+public class ArmoredElytraFabric implements ClientModInitializer {
     @Override
-    public void onInitialize() {
-        ArmoredElytraFabricLike.init();
+    public void onInitializeClient() {
+        ArmoredElytra.init();
     }
 }

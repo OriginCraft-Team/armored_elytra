@@ -1,10 +1,9 @@
 package com.mrmelon54.ArmoredElytra;
 
 import com.mrmelon54.ArmoredElytra.items.*;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -36,13 +35,8 @@ public interface ChestplateWithElytraItem {
 
     default int getLeatherChestplateColor() {
         ItemStack leatherChestplate = getChestplate();
-        if (leatherChestplate.getItem() != Items.LEATHER_CHESTPLATE) return -1;
-        CompoundTag tagData = leatherChestplate.getTag();
-        if (tagData == null) return ArmoredElytra.DEFAULT_LEATHER_COLOR;
-        if (!tagData.contains("display", Tag.TAG_COMPOUND)) return ArmoredElytra.DEFAULT_LEATHER_COLOR;
-        CompoundTag displaydata = tagData.getCompound("display");
-        if (!displaydata.contains("color", Tag.TAG_ANY_NUMERIC)) return ArmoredElytra.DEFAULT_LEATHER_COLOR;
-        return displaydata.getInt("color");
+        if (leatherChestplate == null || leatherChestplate.getItem() != Items.LEATHER_CHESTPLATE) return -1;
+        return DyedItemColor.getOrDefault(leatherChestplate, ArmoredElytra.DEFAULT_LEATHER_COLOR);
     }
 
     ItemStack getElytra();

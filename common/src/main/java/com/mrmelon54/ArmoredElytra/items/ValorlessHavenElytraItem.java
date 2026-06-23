@@ -4,9 +4,12 @@ import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import com.mrmelon54.ArmoredElytra.ArmoredElytra;
 import com.mrmelon54.ArmoredElytra.ChestplateWithElytraItem;
+import com.mrmelon54.ArmoredElytra.NbtUtils;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 
 import java.awt.*;
 
@@ -16,15 +19,16 @@ public record ValorlessHavenElytraItem(ItemStack stack) implements ChestplateWit
     }
 
     public ItemStack getChestplate() {
-        CompoundTag elytraTag = getElytra().getTag();
+        CompoundTag elytraTag = NbtUtils.getCustomData(getElytra());
         if (elytraTag == null) return null;
         ItemStack chestplate = null;
-        switch (elytraTag.getString("elytra-chestplate-type")) {
+        switch (elytraTag.getStringOr("elytra-chestplate-type", "")) {
             case "LEATHER_CHESTPLATE" -> {
                 chestplate = Items.LEATHER_CHESTPLATE.getDefaultInstance();
-                JsonObject chestplateData = new Gson().fromJson(elytraTag.getString("elytra-chestplate-meta"), JsonObject.class);
+                String meta = elytraTag.getStringOr("elytra-chestplate-meta", "");
+                JsonObject chestplateData = meta.isEmpty() ? null : new Gson().fromJson(meta, JsonObject.class);
                 // Chestplate has a saved color
-                if (chestplateData.has("color")) {
+                if (chestplateData != null && chestplateData.has("color")) {
                     int color = new Color(
                             chestplateData.get("color").getAsJsonObject().get("RED").getAsInt(),
                             chestplateData.get("color").getAsJsonObject().get("GREEN").getAsInt(),
@@ -32,9 +36,7 @@ public record ValorlessHavenElytraItem(ItemStack stack) implements ChestplateWit
                     ).getRGB();
                     // Color is not the default color
                     if (color != ArmoredElytra.DEFAULT_LEATHER_COLOR) {
-                        CompoundTag colorTag = new CompoundTag();
-                        colorTag.putInt("color", color);
-                        chestplate.getOrCreateTag().put("display", colorTag);
+                        chestplate.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
                     }
                 }
             }

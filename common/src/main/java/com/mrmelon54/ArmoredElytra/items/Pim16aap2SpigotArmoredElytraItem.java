@@ -2,11 +2,13 @@ package com.mrmelon54.ArmoredElytra.items;
 
 import com.mrmelon54.ArmoredElytra.ArmoredElytra;
 import com.mrmelon54.ArmoredElytra.ChestplateWithElytraItem;
+import com.mrmelon54.ArmoredElytra.NbtUtils;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.component.DyedItemColor;
 
 public record Pim16aap2SpigotArmoredElytraItem(ItemStack stack) implements ChestplateWithElytraItem {
     public ItemStack getElytra() {
@@ -14,18 +16,17 @@ public record Pim16aap2SpigotArmoredElytraItem(ItemStack stack) implements Chest
     }
 
     public ItemStack getChestplate() {
-        CompoundTag stackTag = stack.getTag();
+        CompoundTag stackTag = NbtUtils.getCustomData(stack);
         if (stackTag == null) return null;
-        if (!stackTag.contains("PublicBukkitValues", Tag.TAG_COMPOUND)) return null;
-        CompoundTag pbv = stackTag.getCompound("PublicBukkitValues");
+        CompoundTag pbv = stackTag.getCompoundOrEmpty("PublicBukkitValues");
+        if (pbv.isEmpty()) return null;
 
         Item chestplateType;
         int color = ArmoredElytra.DEFAULT_LEATHER_COLOR;
-        switch (pbv.getInt("armoredelytra:armor_tier_level")) {
+        switch (pbv.getIntOr("armoredelytra:armor_tier_level", 0)) {
             case 1 -> {
                 chestplateType = Items.LEATHER_CHESTPLATE;
-                if (pbv.contains("armoredelytra:armored_elytra_color", Tag.TAG_INT))
-                    color = pbv.getInt("armoredelytra:armored_elytra_color");
+                color = pbv.getIntOr("armoredelytra:armored_elytra_color", ArmoredElytra.DEFAULT_LEATHER_COLOR);
             }
             case 2 -> chestplateType = Items.GOLDEN_CHESTPLATE;
             case 3 -> chestplateType = Items.CHAINMAIL_CHESTPLATE;
@@ -38,9 +39,7 @@ public record Pim16aap2SpigotArmoredElytraItem(ItemStack stack) implements Chest
         }
         ItemStack chestplateStack = new ItemStack(chestplateType);
         if (chestplateType == Items.LEATHER_CHESTPLATE) {
-            CompoundTag subtag = new CompoundTag();
-            subtag.putInt("color", color);
-            chestplateStack.addTagElement("display", subtag);
+            chestplateStack.set(DataComponents.DYED_COLOR, new DyedItemColor(color));
         }
         return chestplateStack;
     }

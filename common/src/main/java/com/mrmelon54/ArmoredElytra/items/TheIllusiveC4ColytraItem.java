@@ -7,12 +7,12 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 public record TheIllusiveC4ColytraItem(ItemStack stack) implements ChestplateWithElytraItem {
-    private static String COLYTRA_TAG = "colytra:ElytraUpgrade";
+    private static final String COLYTRA_TAG = "colytra:ElytraUpgrade";
 
     public ItemStack getElytra() {
-        CompoundTag elytraUpgrade = NbtUtils.getTagElementFix(stack, COLYTRA_TAG);
+        CompoundTag elytraUpgrade = NbtUtils.getCustomSubTag(stack, COLYTRA_TAG);
         if (elytraUpgrade == null) return null;
-        return ItemStack.of(elytraUpgrade);
+        return NbtUtils.parseItemStack(elytraUpgrade);
     }
 
     public ItemStack getChestplate() {

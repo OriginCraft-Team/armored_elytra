@@ -7,21 +7,21 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.ItemStack;
 
 public record VanillaTweaksArmoredElytraItem(ItemStack stack) implements ChestplateWithElytraItem {
-    private static String ARM_ELY_DATA = "armElyData";
+    private static final String ARM_ELY_DATA = "armElyData";
 
     public ItemStack getElytra() {
         CompoundTag armElyData = getArmoredElytraData();
-        if (armElyData != null) return ItemStack.of(armElyData.getCompound("elytra"));
+        if (armElyData != null) return NbtUtils.parseItemStack(armElyData.getCompoundOrEmpty("elytra"));
         return null;
     }
 
     public ItemStack getChestplate() {
         CompoundTag armElyData = getArmoredElytraData();
-        if (armElyData != null) return ItemStack.of(armElyData.getCompound("chestplate"));
+        if (armElyData != null) return NbtUtils.parseItemStack(armElyData.getCompoundOrEmpty("chestplate"));
         return null;
     }
 
     public CompoundTag getArmoredElytraData() {
-        return NbtUtils.getTagElementFix(stack, "armElyData");
+        return NbtUtils.getCustomSubTag(stack, ARM_ELY_DATA);
     }
 }
