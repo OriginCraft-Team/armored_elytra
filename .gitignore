@@ -1,0 +1,23 @@
+# Gradle
+.gradle/
+build/
+*/build/
+**/build/
+
+# Loom / Minecraft dev
+.loom-cache/
+run/
+*/run/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# OS
+.DS_Store

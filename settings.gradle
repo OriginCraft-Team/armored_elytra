@@ -4,13 +4,11 @@ pluginManagement {
         maven { url "https://maven.architectury.dev/" }
         maven { url "https://maven.minecraftforge.net/" }
         gradlePluginPortal()
+        mavenCentral()
     }
 }
 
 include("common")
-include("fabric-like")
 include("fabric")
-include("quilt")
-include("forge")
 
 rootProject.name = "armored_elytra"
