@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "armored_elytra:chestplate_type",
+    "cases": [
+{ "when": "netherite", "model": { "type": "minecraft:model", "model": "armored_elytra:item/netherite_armored_elytra" } },
+      { "when": "diamond", "model": { "type": "minecraft:model", "model": "armored_elytra:item/diamond_armored_elytra" } },
+      { "when": "golden", "model": { "type": "minecraft:model", "model": "armored_elytra:item/golden_armored_elytra" } },
+      { "when": "iron", "model": { "type": "minecraft:model", "model": "armored_elytra:item/iron_armored_elytra" } },
+      { "when": "chainmail", "model": { "type": "minecraft:model", "model": "armored_elytra:item/chainmail_armored_elytra" } },
+      { "when": "leather", "model": { "type": "minecraft:model", "model": "armored_elytra:item/leather_armored_elytra" } }
+    ],
+    "fallback": { "type": "minecraft:model", "model": "minecraft:item/chainmail_chestplate" }
+  }
+}
