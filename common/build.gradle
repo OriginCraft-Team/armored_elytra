@@ -12,8 +12,6 @@ dependencies {
     // The mod is Fabric-only, so the common sources are allowed to use the Fabric API directly
     // (e.g. ItemTooltipCallback). This is provided at runtime by the fabric module.
     modImplementation "net.fabricmc.fabric-api:fabric-api:${rootProject.fabric_api_version}"
-    // Remove the next line if you don't want to depend on the API
-    modApi "dev.architectury:architectury:${rootProject.architectury_version}"
 }
 
 publishing {
